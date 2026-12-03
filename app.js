@@ -7,64 +7,30 @@ const WHATSAPP_NUMBER = "5531972014470";
 
 const PRODUCTS = [
   {
-    id: "blusa-lacoste-vermelha",
-    name: "Blusa Lacoste Vermelha",
-    category: "camisetas",
-    desc: "Malha leve com logo Lacoste aplicado no peito.",
+    id: "kit-lacoste-vermelho",
+    name: "Kit Lacoste Vermelho",
+    category: "conjuntos",
+    desc: "Look completo com blusa, calça jogador, tênis e boné Lacoste.",
     sizes: ["P", "M", "G", "GG"],
-    price: 69.9,
-    priceNote: "2 por R$ 100,00",
-    art: "assets/produtos/blusa-lacoste-vermelha-1.jpg",
+    sizeLabel: "Tamanho da blusa",
+    price: 449.69,
+    priceNote: "4 peças",
+    specs: [
+      { label: "Blusa Lacoste", detail: "P, M, G, GG · 2 por R$ 100", price: "R$ 69,90" },
+      { label: "Calça Jogador", detail: "38 ao 48", price: "R$ 179,99" },
+      { label: "Tênis Lacoste", detail: "38 ao 44", price: "R$ 139,90" },
+      { label: "Boné Lacoste", detail: "Único", price: "R$ 59,90" },
+    ],
+    orderNote: "Tamanhos de calça e tênis eu confirmo no atendimento.",
+    art: "assets/produtos/look-lacoste-vermelho-1.jpg",
     gallery: [
+      "assets/produtos/look-lacoste-vermelho-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-2.jpg",
+      "assets/produtos/look-lacoste-vermelho-3.jpg",
       "assets/produtos/blusa-lacoste-vermelha-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-2.jpg",
-      "assets/produtos/look-lacoste-vermelho-3.jpg",
-    ],
-  },
-  {
-    id: "calca-jogador-preta",
-    name: "Calça Jogador Preta",
-    category: "calcas",
-    desc: "Modelo jogador, lavagem preta com detalhes destroyed.",
-    sizes: ["38", "40", "42", "44", "46", "48"],
-    price: 179.99,
-    art: "assets/produtos/calca-jogador-preta-1.jpg",
-    gallery: [
       "assets/produtos/calca-jogador-preta-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-3.jpg",
-      "assets/produtos/look-lacoste-vermelho-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-2.jpg",
-    ],
-  },
-  {
-    id: "tenis-lacoste-preto",
-    name: "Tênis Lacoste Preto",
-    category: "tenis",
-    desc: "Couro e mesh, solado branco e logo Lacoste lateral.",
-    sizes: ["38", "39", "40", "41", "42", "43", "44"],
-    price: 139.9,
-    art: "assets/produtos/tenis-lacoste-preto-1.jpg",
-    gallery: [
       "assets/produtos/tenis-lacoste-preto-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-2.jpg",
-      "assets/produtos/look-lacoste-vermelho-3.jpg",
-    ],
-  },
-  {
-    id: "bone-lacoste-vermelho",
-    name: "Boné Lacoste Vermelho",
-    category: "bones",
-    desc: "Aba curva, bordado Lacoste e faixa branca na frente.",
-    sizes: ["Único"],
-    price: 59.9,
-    art: "assets/produtos/bone-lacoste-vermelho-1.jpg",
-    gallery: [
       "assets/produtos/bone-lacoste-vermelho-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-2.jpg",
-      "assets/produtos/look-lacoste-vermelho-3.jpg",
     ],
   },
   {
@@ -269,8 +235,6 @@ const CATEGORIES = [
   ["regatas", "Regatas"],
   ["bermudas", "Bermudas"],
   ["calcas", "Calças"],
-  ["tenis", "Tênis"],
-  ["bones", "Bonés"],
   ["conjuntos", "Conjuntos"],
   ["jaquetas", "Jaquetas"],
 ];
@@ -357,12 +321,25 @@ function cardHTML(p) {
         <h3 class="card-name">${p.name}</h3>
         <p class="card-desc">${p.desc}</p>
         ${
+          p.specs
+            ? `<ul class="specs">${p.specs
+                .map(
+                  (s) =>
+                    `<li><span><b>${s.label}</b>${s.detail ? ` · ${s.detail}` : ""}</span>${
+                      s.price ? `<span class="spec-price">${s.price}</span>` : ""
+                    }</li>`
+                )
+                .join("")}</ul>`
+            : ""
+        }
+        ${
           p.price != null
             ? `<div class="card-price-row"><span class="card-price">${money(p.price)}</span>${
                 p.priceNote ? `<span class="card-price-note">${p.priceNote}</span>` : ""
               }</div>`
             : ""
         }
+        ${p.sizeLabel ? `<p class="size-label">${p.sizeLabel}</p>` : ""}
         <div class="sizes">${sizes}</div>
         <button class="btn primary" type="button" data-add="${p.id}">Adicionar à lista</button>
       </div>
@@ -466,7 +443,7 @@ function renderList() {
           <img src="${p.art}" alt="" width="64" height="76" />
           <div>
             <h4>${p.name}</h4>
-            <p class="meta">Tamanho ${it.size}</p>
+            <p class="meta">${p.sizeLabel ? `${p.sizeLabel}: ` : "Tamanho "}${it.size}</p>
             ${p.price != null ? `<p class="unit">${money(p.price)}</p>` : ""}
             <div class="qty">
               <button type="button" data-dec="${idx}" aria-label="Diminuir quantidade">−</button>
@@ -507,10 +484,14 @@ function buildOrderMessage() {
       p.price != null ? ` — ${money(p.price)} cada` : ""
     }`;
   });
+  const notes = [
+    ...new Set(state.list.map((it) => productById(it.id)?.orderNote).filter(Boolean)),
+  ];
   return [
     "Olá! Vi o catálogo da WRBLESSED e quero estas peças:",
     "",
     ...items,
+    ...(notes.length ? ["", ...notes] : []),
     "",
     "Pode me confirmar disponibilidade, valores e como sigo?",
   ].join("\n");
