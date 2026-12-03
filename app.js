@@ -11,6 +11,7 @@ const PRODUCTS = [
     name: "Kit Lacoste Vermelho",
     category: "conjuntos",
     desc: "Look completo com blusa, calça jogador, tênis e boné Lacoste.",
+    featured: true,
     sizes: ["P", "M", "G", "GG"],
     sizeLabel: "Tamanho da blusa",
     price: 449.69,
@@ -311,7 +312,7 @@ function cardHTML(p) {
     )
     .join("");
   return `
-    <article class="card" data-id="${p.id}">
+    <article class="card${p.featured ? " featured" : ""}" data-id="${p.id}">
       <button class="card-media" type="button" data-open="${p.id}" aria-label="Ver fotos de ${p.name}">
         <img src="${p.art}" alt="${p.name}" loading="lazy" width="400" height="480" />
         <span class="photos">${p.gallery.length} ${p.gallery.length > 1 ? "fotos" : "foto"}</span>

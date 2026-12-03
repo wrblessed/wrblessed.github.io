@@ -283,6 +283,23 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px);
 }
 .card:hover { border-color: #3d362c; transform: translateY(-3px); }
 
+/* kit em destaque: ocupa duas colunas no desktop */
+@media (min-width: 720px) {
+  .card.featured {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+  .card.featured .card-media {
+    flex: 0 0 44%;
+    align-self: stretch;
+  }
+  .card.featured .card-media img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .card.featured .card-body { justify-content: center; }
+}
+
 @keyframes rise {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
