@@ -7,6 +7,67 @@ const WHATSAPP_NUMBER = "5531972014470";
 
 const PRODUCTS = [
   {
+    id: "blusa-lacoste-vermelha",
+    name: "Blusa Lacoste Vermelha",
+    category: "camisetas",
+    desc: "Malha leve com logo Lacoste aplicado no peito.",
+    sizes: ["P", "M", "G", "GG"],
+    price: 69.9,
+    priceNote: "2 por R$ 100,00",
+    art: "assets/produtos/blusa-lacoste-vermelha-1.jpg",
+    gallery: [
+      "assets/produtos/blusa-lacoste-vermelha-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-2.jpg",
+      "assets/produtos/look-lacoste-vermelho-3.jpg",
+    ],
+  },
+  {
+    id: "calca-jogador-preta",
+    name: "Calça Jogador Preta",
+    category: "calcas",
+    desc: "Modelo jogador, lavagem preta com detalhes destroyed.",
+    sizes: ["38", "40", "42", "44", "46", "48"],
+    price: 179.99,
+    art: "assets/produtos/calca-jogador-preta-1.jpg",
+    gallery: [
+      "assets/produtos/calca-jogador-preta-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-3.jpg",
+      "assets/produtos/look-lacoste-vermelho-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-2.jpg",
+    ],
+  },
+  {
+    id: "tenis-lacoste-preto",
+    name: "Tênis Lacoste Preto",
+    category: "tenis",
+    desc: "Couro e mesh, solado branco e logo Lacoste lateral.",
+    sizes: ["38", "39", "40", "41", "42", "43", "44"],
+    price: 139.9,
+    art: "assets/produtos/tenis-lacoste-preto-1.jpg",
+    gallery: [
+      "assets/produtos/tenis-lacoste-preto-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-2.jpg",
+      "assets/produtos/look-lacoste-vermelho-3.jpg",
+    ],
+  },
+  {
+    id: "bone-lacoste-vermelho",
+    name: "Boné Lacoste Vermelho",
+    category: "bones",
+    desc: "Aba curva, bordado Lacoste e faixa branca na frente.",
+    sizes: ["Único"],
+    price: 59.9,
+    art: "assets/produtos/bone-lacoste-vermelho-1.jpg",
+    gallery: [
+      "assets/produtos/bone-lacoste-vermelho-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-1.jpg",
+      "assets/produtos/look-lacoste-vermelho-2.jpg",
+      "assets/produtos/look-lacoste-vermelho-3.jpg",
+    ],
+  },
+  {
     id: "regata-dri-fit",
     name: "Regata Dri Fit",
     category: "regatas",
@@ -208,6 +269,8 @@ const CATEGORIES = [
   ["regatas", "Regatas"],
   ["bermudas", "Bermudas"],
   ["calcas", "Calças"],
+  ["tenis", "Tênis"],
+  ["bones", "Bonés"],
   ["conjuntos", "Conjuntos"],
   ["jaquetas", "Jaquetas"],
 ];
@@ -235,6 +298,7 @@ const lbImg = el("#lbImg");
 const lbName = el("#lbName");
 const lbCount = el("#lbCount");
 const productById = (id) => PRODUCTS.find((p) => p.id === id);
+const money = (value) => `R$ ${value.toFixed(2).replace(".", ",")}`;
 
 /* ---------------- persistência ---------------- */
 
@@ -292,6 +356,13 @@ function cardHTML(p) {
         <p class="card-cat">${CATEGORIES.find(([id]) => id === p.category)?.[1] ?? p.category}</p>
         <h3 class="card-name">${p.name}</h3>
         <p class="card-desc">${p.desc}</p>
+        ${
+          p.price != null
+            ? `<div class="card-price-row"><span class="card-price">${money(p.price)}</span>${
+                p.priceNote ? `<span class="card-price-note">${p.priceNote}</span>` : ""
+              }</div>`
+            : ""
+        }
         <div class="sizes">${sizes}</div>
         <button class="btn primary" type="button" data-add="${p.id}">Adicionar à lista</button>
       </div>
@@ -396,6 +467,7 @@ function renderList() {
           <div>
             <h4>${p.name}</h4>
             <p class="meta">Tamanho ${it.size}</p>
+            ${p.price != null ? `<p class="unit">${money(p.price)}</p>` : ""}
             <div class="qty">
               <button type="button" data-dec="${idx}" aria-label="Diminuir quantidade">−</button>
               <span>${it.qty}</span>
@@ -431,7 +503,9 @@ function closeList() {
 function buildOrderMessage() {
   const items = state.list.map((it) => {
     const p = productById(it.id);
-    return `• ${it.qty}x ${p.name} — Tam ${it.size}`;
+    return `• ${it.qty}x ${p.name} — Tam ${it.size}${
+      p.price != null ? ` — ${money(p.price)} cada` : ""
+    }`;
   });
   return [
     "Olá! Vi o catálogo da WRBLESSED e quero estas peças:",
