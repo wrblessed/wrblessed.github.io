@@ -17,7 +17,7 @@ const PRODUCTS = [
     price: 449.69,
     priceNote: "4 peças",
     specs: [
-      { label: "Blusa Lacoste", detail: "P–GG · 2 por R$ 100", price: "R$ 69,90" },
+      { label: "Blusa Lacoste", detail: "P–GG · 2x R$ 100", price: "R$ 69,90" },
       { label: "Calça Jogador", detail: "38 ao 48", price: "R$ 179,99" },
       { label: "Tênis Lacoste", detail: "38 ao 44", price: "R$ 139,90" },
       { label: "Boné Lacoste", detail: "Único", price: "R$ 59,90" },
