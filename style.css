@@ -394,6 +394,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px);
 }
 .specs b { color: var(--text); font-weight: 600; }
 .specs .spec-price { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.specs-note { margin: 0; color: var(--accent-strong); font-size: 12px; font-weight: 600; }
 
 .size-label {
   margin: 0;
