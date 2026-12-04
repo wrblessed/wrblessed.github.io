@@ -296,6 +296,7 @@ const toastEl = el("#toast");
 const lightbox = el("#lightbox");
 const lbImg = el("#lbImg");
 const lbName = el("#lbName");
+const lbDesc = el("#lbDesc");
 const lbCount = el("#lbCount");
 const productById = (id) => PRODUCTS.find((p) => p.id === id);
 const money = (value) => `R$ ${value.toFixed(2).replace(".", ",")}`;
@@ -346,51 +347,77 @@ function cardHTML(p) {
         `<button class="size" type="button" data-size="${s}" aria-pressed="${i === 0}">${s}</button>`
     )
     .join("");
+  const hasPrice = p.price != null;
   return `
-    <article class="card${p.featured ? " featured" : ""}" data-id="${p.id}">
-      <button class="card-media" type="button" data-open="${p.id}" aria-label="Ver fotos de ${p.name}">
-        <img src="${p.art}" alt="${p.name}" loading="lazy" width="400" height="480" />
-        <span class="photos">${p.gallery.length} ${p.gallery.length > 1 ? "fotos" : "foto"}</span>
-      </button>
+    <article class="card" data-id="${p.id}">
+      <div class="card-media-wrap">
+        <button class="card-media" type="button" data-open="${p.id}" aria-label="Ver fotos de ${p.name}">
+          <span class="media-frame">
+            <span class="media-bg" style="background-image:url('${p.art}')" aria-hidden="true"></span>
+            <img class="media-img" src="${p.art}" alt="${p.name}" loading="lazy" width="400" height="480" />
+            ${p.priceNote ? `<span class="tag">Oferta</span>` : ""}
+          </span>
+          <span class="photos">${p.gallery.length} ${p.gallery.length > 1 ? "fotos" : "foto"}</span>
+        </button>
+      </div>
       <div class="card-body">
-        <p class="card-cat">${CATEGORIES.find(([id]) => id === p.category)?.[1] ?? p.category}</p>
         <h3 class="card-name">${p.name}</h3>
-        <p class="card-desc">${p.desc}</p>
-        ${
-          p.specs
-            ? `<ul class="specs">${p.specs
-                .map(
-                  (s) =>
-                    `<li><span><b>${s.label}</b>${s.detail ? ` · ${s.detail}` : ""}</span>${
-                      s.price ? `<span class="spec-price">${s.price}</span>` : ""
-                    }</li>`
-                )
-                .join("")}</ul>`
-            : ""
-        }
-        ${p.specsNote ? `<p class="specs-note">${p.specsNote}</p>` : ""}
-        ${
-          p.price != null
-            ? `<div class="card-price-row"><span class="card-price">${money(p.price)}</span>${
-                p.priceNote ? `<span class="card-price-note">${p.priceNote}</span>` : ""
-              }</div>`
-            : ""
-        }
+        <p class="card-price${hasPrice ? "" : " consult"}">${
+          hasPrice ? money(p.price) : "Sob consulta"
+        }</p>
+        ${p.priceNote ? `<p class="card-note">${p.priceNote}</p>` : ""}
         ${p.sizeLabel ? `<p class="size-label">${p.sizeLabel}</p>` : ""}
         <div class="sizes">${sizes}</div>
-        <button class="btn primary" type="button" data-add="${p.id}">Adicionar à lista</button>
+        <button class="btn primary card-add" type="button" data-add="${p.id}">Adicionar</button>
       </div>
     </article>`;
 }
 
+function sectionHTML(label, items, seeAllCat) {
+  const head = seeAllCat
+    ? `<button class="see-all" type="button" data-see-all="${seeAllCat}">Ver tudo (${items.length})</button>`
+    : `<span class="see-all static">${items.length} ${items.length > 1 ? "peças" : "peça"}</span>`;
+  return `
+    <section class="cat-section">
+      <div class="cat-head">
+        <h2>${label}</h2>
+        ${head}
+      </div>
+      <div class="row${seeAllCat ? "" : " wrap"}">${items.map(cardHTML).join("")}</div>
+    </section>`;
+}
+
 function renderGrid() {
   const list = visibleProducts();
-  grid.innerHTML = list.map(cardHTML).join("");
-  emptyMsg.hidden = list.length > 0;
-  const activeCat = CATEGORIES.find(([id]) => id === state.category)?.[1];
-  const showCount = state.category !== "tudo" && Boolean(activeCat);
-  resultCount.hidden = !showCount;
-  resultCount.textContent = showCount ? `em ${activeCat}` : "";
+  const q = state.query.trim();
+
+  if (!list.length) {
+    grid.innerHTML = "";
+    emptyMsg.hidden = false;
+    resultCount.hidden = true;
+    return;
+  }
+  emptyMsg.hidden = true;
+
+  if (state.category === "tudo" && !q) {
+    grid.innerHTML = CATEGORIES.filter(([id]) => id !== "tudo")
+      .map(([id, label]) => {
+        const items = list.filter((p) => p.category === id);
+        return items.length ? sectionHTML(label, items, id) : "";
+      })
+      .join("");
+    resultCount.hidden = false;
+    resultCount.textContent = `${list.length} peças no catálogo`;
+    return;
+  }
+
+  const active = CATEGORIES.find(([id]) => id === state.category)?.[1];
+  const label = q ? `Busca: “${q}”` : active ?? "Catálogo";
+  grid.innerHTML = sectionHTML(label, list, null);
+  resultCount.hidden = false;
+  resultCount.textContent = q
+    ? `${list.length} ${list.length > 1 ? "resultados" : "resultado"}`
+    : `em ${active}`;
 }
 
 /* ---------------- galeria ---------------- */
@@ -428,6 +455,7 @@ function paintLightbox() {
   lbImg.src = p.gallery[i];
   lbImg.alt = `${p.name} — foto ${i + 1}`;
   lbName.textContent = p.name;
+  if (lbDesc) lbDesc.textContent = p.desc || "";
   lbCount.textContent = `${i + 1} / ${p.gallery.length}`;
   const multi = p.gallery.length > 1;
   lightbox.querySelectorAll("[data-lb-prev], [data-lb-next]").forEach((b) => {
@@ -567,9 +595,10 @@ filters.addEventListener("click", (e) => {
     c.setAttribute("aria-selected", String(c === btn));
   });
   renderGrid();
+  el("#catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-document.querySelectorAll(".topnav a[data-cat]").forEach((a) => {
+document.querySelectorAll("a[data-cat]").forEach((a) => {
   a.addEventListener("click", () => {
     state.category = a.dataset.cat;
     state.query = "";
@@ -585,6 +614,16 @@ el("#search").addEventListener("input", (e) => {
 });
 
 grid.addEventListener("click", (e) => {
+  const seeAll = e.target.closest("[data-see-all]");
+  if (seeAll) {
+    state.category = seeAll.dataset.seeAll;
+    state.query = "";
+    el("#search").value = "";
+    renderFilters();
+    renderGrid();
+    el("#catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   const media = e.target.closest("[data-open]");
   if (media) {
     openLightbox(media.dataset.open, 0);

@@ -3,41 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WRBLESSED — catálogo</title>
+    <title>WRBLESSED — catálogo masculino</title>
     <meta name="description" content="Catálogo masculino da WRBLESSED: camisetas, camisas peruanas, polos, regatas, bermudas, calças, conjuntos, chinelos e jaquetas prontos para entrega." />
     <link rel="icon" href="assets/tee-box.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="WRBLESSED início">
-        <span>WR</span><b>BLESSED</b>
-      </a>
-      <nav class="topnav" aria-label="Categorias">
-        <a href="#catalogo" data-cat="camisetas">Camisetas</a>
-        <a href="#catalogo" data-cat="peruanas">Peruanas</a>
-        <a href="#catalogo" data-cat="polos">Polos</a>
-        <a href="#catalogo" data-cat="regatas">Regatas</a>
-        <a href="#catalogo" data-cat="bermudas">Bermudas</a>
-        <a href="#catalogo" data-cat="calcas">Calças</a>
-        <a href="#catalogo" data-cat="conjuntos">Conjuntos</a>
-        <a href="#catalogo" data-cat="jaquetas">Jaquetas</a>
-        <a href="#catalogo" data-cat="chinelos">Chinelos</a>
-      </nav>
-      <button class="cart-btn" id="cartOpen" type="button" aria-label="Abrir lista">
-        Lista <span class="badge" id="listCount">0</span>
-      </button>
+      <div class="topbar-inner">
+        <span class="topbar-side"></span>
+        <a class="brand" href="#" aria-label="WRBLESSED início">
+          <span>WR</span><b>BLESSED</b>
+        </a>
+        <button class="cart-btn" id="cartOpen" type="button" aria-label="Abrir lista">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge" id="listCount">0</span>
+        </button>
+      </div>
     </header>
 
+    <div class="catbar">
+      <div class="catbar-inner">
+        <label class="search">
+          <span class="sr-only">Buscar produto</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.2-3.2" />
+          </svg>
+          <input id="search" type="search" placeholder="Buscar peça..." autocomplete="off" />
+        </label>
+        <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoria"></div>
+      </div>
+    </div>
+
     <main>
-      <section class="hero">
-        <div class="hero-text">
+      <section class="banner">
+        <span class="banner-rays" aria-hidden="true"></span>
+        <div class="banner-copy">
+          <p class="banner-kicker">DROP 01 · PRONTA ENTREGA</p>
+          <h1>WRBLESSED</h1>
+          <p class="banner-text">
+            Peças masculinas selecionadas, originais e prontas para entrega. Monte sua lista e
+            feche direto no WhatsApp.
+          </p>
           <div class="hero-actions">
-            <a class="btn primary" href="#catalogo">Ver catálogo</a>
-            <a class="btn ghost" href="#catalogo" data-cat="polos">Polos</a>
+            <a class="btn light" href="#catalogo">Ver catálogo</a>
+            <a class="btn outline-light" href="#catalogo" data-cat="peruanas">Camisas peruanas</a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
+        <div class="banner-art" aria-hidden="true">
           <img
             id="heroArt"
             src="assets/produtos/kit-lacoste-vermelho-1.jpg"
@@ -45,7 +66,6 @@
             width="882"
             height="1568"
           />
-          <span class="hero-stamp">DROP<br />01</span>
         </div>
       </section>
 
@@ -55,13 +75,7 @@
             <h2>Catálogo</h2>
             <p class="count" id="resultCount"></p>
           </div>
-          <label class="search">
-            <span class="sr-only">Buscar produto</span>
-            <input id="search" type="search" placeholder="Buscar peça..." autocomplete="off" />
-          </label>
         </div>
-
-        <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoria"></div>
 
         <div class="grid" id="grid" aria-live="polite"></div>
         <p class="empty" id="empty" hidden>Nada encontrado. Tente outra categoria ou busca.</p>
@@ -93,6 +107,7 @@
         <img id="lbImg" src="" alt="" />
         <figcaption>
           <span id="lbName"></span>
+          <span class="lb-desc" id="lbDesc"></span>
           <span class="lb-count" id="lbCount"></span>
         </figcaption>
       </figure>
