@@ -658,6 +658,16 @@ main {
 .cart-item h4 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
 .cart-item .meta { margin: 0; color: var(--muted); font-size: 12px; }
 .cart-item .unit { margin: 6px 0 0; color: var(--gold-dark); font-size: 13px; font-weight: 600; }
+.promo-tag {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gold-wash);
+  color: var(--gold-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+}
 
 .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
 .qty button {
@@ -686,6 +696,25 @@ main {
 .cart-empty { padding: 48px 0; color: var(--muted); text-align: center; font-size: 14px; }
 
 .drawer-foot { padding: 18px 20px 22px; border-top: 1px solid var(--line); }
+.cart-summary { padding: 2px 0 12px; }
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sum-row.discount { color: var(--gold-dark); font-weight: 500; }
+.sum-row.total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+}
+.sum-note { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
 .fine { margin: 10px 0 0; color: var(--muted); font-size: 11.5px; text-align: center; }
 
 /* ---------- galeria ---------- */

@@ -37,7 +37,7 @@ const PRODUCTS = [
     sizeLabel: "Tamanho disponível",
     price: 76.99,
     priceNote: "2 por R$ 100,00",
-    orderNote: "Camisas peruanas: leve 2 por R$ 100,00.",
+    promo: { qty: 2, price: 100 },
     art: "assets/produtos/camisa-peruana-azul-marinho-1.jpg",
     gallery: ["assets/produtos/camisa-peruana-azul-marinho-1.jpg"],
   },
@@ -50,7 +50,7 @@ const PRODUCTS = [
     sizeLabel: "Tamanho disponível",
     price: 76.99,
     priceNote: "2 por R$ 100,00",
-    orderNote: "Camisas peruanas: leve 2 por R$ 100,00.",
+    promo: { qty: 2, price: 100 },
     art: "assets/produtos/camisa-peruana-vermelha-azul-1.jpg",
     gallery: ["assets/produtos/camisa-peruana-vermelha-azul-1.jpg"],
   },
@@ -63,7 +63,7 @@ const PRODUCTS = [
     sizeLabel: "Tamanho disponível",
     price: 76.99,
     priceNote: "2 por R$ 100,00",
-    orderNote: "Camisas peruanas: leve 2 por R$ 100,00.",
+    promo: { qty: 2, price: 100 },
     art: "assets/produtos/camisa-peruana-vermelha-logo-1.jpg",
     gallery: ["assets/produtos/camisa-peruana-vermelha-logo-1.jpg"],
   },
@@ -290,6 +290,7 @@ const emptyMsg = el("#empty");
 const resultCount = el("#resultCount");
 const listCount = el("#listCount");
 const listItems = el("#listItems");
+const cartSummary = el("#cartSummary");
 const drawer = el("#drawer");
 const backdrop = el("#backdrop");
 const toastEl = el("#toast");
@@ -300,6 +301,47 @@ const lbDesc = el("#lbDesc");
 const lbCount = el("#lbCount");
 const productById = (id) => PRODUCTS.find((p) => p.id === id);
 const money = (value) => `R$ ${value.toFixed(2).replace(".", ",")}`;
+
+/* ---------------- totais / promoções ---------------- */
+
+function cartTotals() {
+  let subtotal = 0;
+  let hasUnpriced = false;
+  const groups = new Map();
+
+  for (const it of state.list) {
+    const p = productById(it.id);
+    if (!p) continue;
+    if (p.price == null) {
+      hasUnpriced = true;
+      continue;
+    }
+    subtotal += p.price * it.qty;
+    if (p.promo) {
+      const key = `${p.promo.qty}:${p.promo.price}`;
+      const g = groups.get(key) || { qty: 0, normal: 0, unit: p.price, promo: p.promo };
+      g.qty += it.qty;
+      g.normal += p.price * it.qty;
+      g.unit = Math.max(g.unit, p.price);
+      groups.set(key, g);
+    }
+  }
+
+  let discount = 0;
+  const promos = [];
+  for (const g of groups.values()) {
+    const sets = Math.floor(g.qty / g.promo.qty);
+    if (!sets) continue;
+    const promoTotal = sets * g.promo.price + (g.qty - sets * g.promo.qty) * g.unit;
+    const saved = Math.max(0, g.normal - promoTotal);
+    if (saved > 0) {
+      discount += saved;
+      promos.push({ label: `${g.promo.qty} por ${money(g.promo.price)}`, discount: saved });
+    }
+  }
+
+  return { subtotal, discount, total: subtotal - discount, promos, hasUnpriced };
+}
 
 /* ---------------- persistência ---------------- */
 
@@ -479,7 +521,21 @@ function addToList(id, size) {
   saveList();
   renderList();
   const p = productById(id);
-  toast(`${p.name} · ${size} na lista`);
+  let promoApplied = false;
+  if (p.promo) {
+    const qty = state.list
+      .filter((it) => {
+        const other = productById(it.id);
+        return (
+          other?.promo &&
+          other.promo.qty === p.promo.qty &&
+          other.promo.price === p.promo.price
+        );
+      })
+      .reduce((n, it) => n + it.qty, 0);
+    promoApplied = qty > 0 && qty % p.promo.qty === 0;
+  }
+  toast(`${p.name} · ${size} na lista${promoApplied ? " — promoção aplicada" : ""}`);
 }
 
 function setQty(id, size, delta) {
@@ -509,7 +565,8 @@ function renderList() {
           <div>
             <h4>${p.name}</h4>
             <p class="meta">${p.sizeLabel ? `${p.sizeLabel}: ` : "Tamanho "}${it.size}</p>
-            ${p.price != null ? `<p class="unit">${money(p.price)}</p>` : ""}
+            ${p.price != null ? `<p class="unit">${money(p.price)} cada</p>` : ""}
+            ${p.promo ? `<p class="promo-tag">${p.promo.qty} por ${money(p.promo.price)}</p>` : ""}
             <div class="qty">
               <button type="button" data-dec="${idx}" aria-label="Diminuir quantidade">−</button>
               <span>${it.qty}</span>
@@ -520,6 +577,28 @@ function renderList() {
         </div>`;
       })
       .join("");
+  }
+
+  const t = cartTotals();
+  cartSummary.hidden = !t.subtotal;
+  if (t.subtotal) {
+    cartSummary.innerHTML = `
+      <div class="sum-row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+      ${t.promos
+        .map(
+          (pr) =>
+            `<div class="sum-row discount"><span>Promoção ${pr.label}</span><span>− ${money(
+              pr.discount
+            )}</span></div>`
+        )
+        .join("")}
+      <div class="sum-row total"><span>Total</span><span>${money(t.total)}</span></div>
+      ${
+        t.hasUnpriced
+          ? `<p class="sum-note">Peças sob consulta não entram no total.</p>`
+          : ""
+      }
+    `;
   }
 
   el("#checkout").disabled = state.list.length === 0;
@@ -552,11 +631,32 @@ function buildOrderMessage() {
   const notes = [
     ...new Set(state.list.map((it) => productById(it.id)?.orderNote).filter(Boolean)),
   ];
+  const t = cartTotals();
+  const totals = t.subtotal
+    ? t.discount > 0
+      ? [
+          "",
+          `Subtotal: ${money(t.subtotal)}`,
+          ...t.promos.map((pr) => `Promoção ${pr.label}: − ${money(pr.discount)}`),
+          `Total: ${money(t.total)}`,
+          ...(t.hasUnpriced
+            ? ["Peças sob consulta: valores confirmados no atendimento."]
+            : []),
+        ]
+      : [
+          "",
+          `Total: ${money(t.total)}`,
+          ...(t.hasUnpriced
+            ? ["Peças sob consulta: valores confirmados no atendimento."]
+            : []),
+        ]
+    : [];
   return [
     "Olá! Vi o catálogo da WRBLESSED e quero estas peças:",
     "",
     ...items,
     ...(notes.length ? ["", ...notes] : []),
+    ...totals,
     "",
     "Pode me confirmar disponibilidade, valores e como sigo?",
   ].join("\n");
