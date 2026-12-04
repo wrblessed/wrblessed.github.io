@@ -7,6 +7,28 @@ const WHATSAPP_NUMBER = "5531972014470";
 
 const PRODUCTS = [
   {
+    id: "chinelo-lacoste-branco",
+    name: "Chinelo Lacoste Slide Branco",
+    category: "chinelos",
+    desc: "Slide em EVA macio, crocodilo aplicado na tira e palmilha texturizada.",
+    sizes: ["38", "39", "40", "41", "42", "43", "44"],
+    sizeLabel: "Tamanho",
+    price: 99.9,
+    art: "assets/produtos/chinelo-lacoste-branco-1.jpg",
+    gallery: ["assets/produtos/chinelo-lacoste-branco-1.jpg"],
+  },
+  {
+    id: "chinelo-lacoste-preto",
+    name: "Chinelo Lacoste Slide Preto",
+    category: "chinelos",
+    desc: "Slide em EVA macio, crocodilo aplicado na tira e palmilha texturizada.",
+    sizes: ["38", "39", "40", "41", "42", "43", "44"],
+    sizeLabel: "Tamanho",
+    price: 99.9,
+    art: "assets/produtos/chinelo-lacoste-preto-1.jpg",
+    gallery: ["assets/produtos/chinelo-lacoste-preto-1.jpg"],
+  },
+  {
     id: "camisa-peruana-azul-marinho",
     name: "Camisa Peruana Lacoste Azul Marinho",
     category: "peruanas",
@@ -250,6 +272,7 @@ const CATEGORIES = [
   ["calcas", "Calças"],
   ["conjuntos", "Conjuntos"],
   ["jaquetas", "Jaquetas"],
+  ["chinelos", "Chinelos"],
 ];
 
 const state = {

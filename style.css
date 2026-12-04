@@ -635,7 +635,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px);
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- responsivo ---------- */
-@media (max-width: 1040px) {
+@media (max-width: 1240px) {
   .topnav { gap: 14px; font-size: 12px; letter-spacing: 0.05em; }
 }
 
