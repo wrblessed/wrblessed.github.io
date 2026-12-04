@@ -1,5 +1,5 @@
-﻿// CatÃ¡logo WRBLESSED â€” lista de interesse, filtros e galeria.
-// Dados estÃ¡ticos: nenhum backend, nenhuma dependÃªncia.
+// Catálogo WRBLESSED — lista de interesse, filtros e galeria.
+// Dados estáticos: nenhum backend, nenhuma dependência.
 
 const STORAGE_KEY = "wrblessed-list-v1";
 // Lista vira mensagem pronta no WhatsApp da loja.
@@ -10,20 +10,20 @@ const PRODUCTS = [
     id: "kit-lacoste-vermelho",
     name: "Kit Lacoste Vermelho",
     category: "conjuntos",
-    desc: "Look completo com blusa, calÃ§a jogador, tÃªnis e bonÃ© Lacoste.",
+    desc: "Look completo com blusa, calça jogador, tênis e boné Lacoste.",
     featured: true,
     sizes: ["P", "M", "G", "GG"],
     sizeLabel: "Tamanho da blusa",
     price: 449.69,
-    priceNote: "4 peÃ§as",
+    priceNote: "4 peças",
     specs: [
-      { label: "Blusa Lacoste", detail: "Pâ€“GG", price: "R$ 69,90" },
-      { label: "CalÃ§a Jogador", detail: "38 ao 48", price: "R$ 179,99" },
-      { label: "TÃªnis Lacoste", detail: "38 ao 44", price: "R$ 139,90" },
-      { label: "BonÃ© Lacoste", detail: "Ãšnico", price: "R$ 59,90" },
+      { label: "Blusa Lacoste", detail: "P–GG", price: "R$ 69,90" },
+      { label: "Calça Jogador", detail: "38 ao 48", price: "R$ 179,99" },
+      { label: "Tênis Lacoste", detail: "38 ao 44", price: "R$ 139,90" },
+      { label: "Boné Lacoste", detail: "Único", price: "R$ 59,90" },
     ],
     specsNote: "Blusa: 2 por R$ 100,00",
-    orderNote: "Tamanhos de calÃ§a e tÃªnis eu confirmo no atendimento.",
+    orderNote: "Tamanhos de calça e tênis eu confirmo no atendimento.",
     art: "assets/produtos/look-lacoste-vermelho-1.jpg",
     gallery: [
       "assets/produtos/look-lacoste-vermelho-1.jpg",
@@ -39,9 +39,9 @@ const PRODUCTS = [
     id: "camisa-peruana-azul-marinho",
     name: "Camisa Peruana Lacoste Azul Marinho",
     category: "peruanas",
-    desc: "Tecido leve, logo grande aplicado nas costas e crocodilo bordado na barra. PeÃ§a Ãºnica â€” 1 unidade.",
+    desc: "Tecido leve, logo grande aplicado nas costas e crocodilo bordado na barra. Peça única — 1 unidade.",
     sizes: ["GG"],
-    sizeLabel: "Tamanho disponÃ­vel",
+    sizeLabel: "Tamanho disponível",
     price: 76.99,
     priceNote: "2 por R$ 100,00",
     orderNote: "Camisas peruanas: leve 2 por R$ 100,00.",
@@ -52,9 +52,9 @@ const PRODUCTS = [
     id: "camisa-peruana-vermelha-azul",
     name: "Camisa Peruana Lacoste Vermelha",
     category: "peruanas",
-    desc: "Vermelha com detalhes em azul, tecido leve e crocodilo bordado no peito. PeÃ§a Ãºnica â€” 1 unidade.",
+    desc: "Vermelha com detalhes em azul, tecido leve e crocodilo bordado no peito. Peça única — 1 unidade.",
     sizes: ["M"],
-    sizeLabel: "Tamanho disponÃ­vel",
+    sizeLabel: "Tamanho disponível",
     price: 76.99,
     priceNote: "2 por R$ 100,00",
     orderNote: "Camisas peruanas: leve 2 por R$ 100,00.",
@@ -65,9 +65,9 @@ const PRODUCTS = [
     id: "camisa-peruana-vermelha-logo",
     name: "Camisa Peruana Lacoste Vermelha Logo",
     category: "peruanas",
-    desc: "Vermelha com logo grande nas costas e crocodilo bordado na barra. PeÃ§a Ãºnica â€” 1 unidade.",
+    desc: "Vermelha com logo grande nas costas e crocodilo bordado na barra. Peça única — 1 unidade.",
     sizes: ["M"],
-    sizeLabel: "Tamanho disponÃ­vel",
+    sizeLabel: "Tamanho disponível",
     price: 76.99,
     priceNote: "2 por R$ 100,00",
     orderNote: "Camisas peruanas: leve 2 por R$ 100,00.",
@@ -78,7 +78,7 @@ const PRODUCTS = [
     id: "regata-dri-fit",
     name: "Regata Dri Fit",
     category: "regatas",
-    desc: "Malha dri fit lisa, alÃ§as finas.",
+    desc: "Malha dri fit lisa, alças finas.",
     sizes: ["M", "G", "GG"],
     art: "assets/produtos/regata-dri-fit-1.jpg",
     gallery: [
@@ -136,7 +136,7 @@ const PRODUCTS = [
     id: "camisa-tailandesa",
     name: "Camisa Tailandesa",
     category: "camisetas",
-    desc: "PadrÃ£o tailandesa 1.1, tecido leve.",
+    desc: "Padrão tailandesa 1.1, tecido leve.",
     sizes: ["P", "M", "G", "GG", "G1"],
     art: "assets/produtos/camisa-tailandesa-1.jpg",
     gallery: [
@@ -162,9 +162,9 @@ const PRODUCTS = [
   },
   {
     id: "polo-pique",
-    name: "Polo PiquÃª",
+    name: "Polo Piquê",
     category: "polos",
-    desc: "PiquÃª duplo com 3% de elastano.",
+    desc: "Piquê duplo com 3% de elastano.",
     sizes: ["G", "GG"],
     art: "assets/produtos/polo-pique-1.jpg",
     gallery: [
@@ -176,7 +176,7 @@ const PRODUCTS = [
   },
   {
     id: "bermudao-elastano",
-    name: "BermudÃ£o Elastano",
+    name: "Bermudão Elastano",
     category: "bermudas",
     desc: "Bolso lateral e cordinha na cintura.",
     sizes: ["M", "G", "GG", "EXG"],
@@ -194,7 +194,7 @@ const PRODUCTS = [
     id: "bermuda-elastano",
     name: "Bermuda Elastano",
     category: "bermudas",
-    desc: "Bolso lateral, cordinha e sÃ­mbolo emborrachado.",
+    desc: "Bolso lateral, cordinha e símbolo emborrachado.",
     sizes: ["M", "G", "GG"],
     art: "assets/produtos/bermuda-elastano-1.jpg",
     gallery: [
@@ -224,7 +224,7 @@ const PRODUCTS = [
   },
   {
     id: "calca-jeans",
-    name: "CalÃ§a Jeans",
+    name: "Calça Jeans",
     category: "calcas",
     desc: "Modelo jogador, lavagens variadas.",
     sizes: ["38", "40", "42", "44", "46", "48"],
@@ -258,7 +258,7 @@ const PRODUCTS = [
     id: "corta-vento",
     name: "Corta Vento",
     category: "jaquetas",
-    desc: "SÃ­mbolo refletivo e bolso lateral.",
+    desc: "Símbolo refletivo e bolso lateral.",
     sizes: ["M", "G", "GG"],
     art: "assets/produtos/corta-vento-1.jpg",
     gallery: [
@@ -276,7 +276,7 @@ const CATEGORIES = [
   ["polos", "Polos"],
   ["regatas", "Regatas"],
   ["bermudas", "Bermudas"],
-  ["calcas", "CalÃ§as"],
+  ["calcas", "Calças"],
   ["conjuntos", "Conjuntos"],
   ["jaquetas", "Jaquetas"],
 ];
@@ -306,7 +306,7 @@ const lbCount = el("#lbCount");
 const productById = (id) => PRODUCTS.find((p) => p.id === id);
 const money = (value) => `R$ ${value.toFixed(2).replace(".", ",")}`;
 
-/* ---------------- persistÃªncia ---------------- */
+/* ---------------- persistência ---------------- */
 
 function loadList() {
   try {
@@ -323,11 +323,11 @@ function saveList() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state.list));
   } catch {
-    /* modo privado: segue sÃ³ em memÃ³ria */
+    /* modo privado: segue só em memória */
   }
 }
 
-/* ---------------- catÃ¡logo ---------------- */
+/* ---------------- catálogo ---------------- */
 
 function visibleProducts() {
   const q = state.query.trim().toLowerCase();
@@ -367,7 +367,7 @@ function cardHTML(p) {
             ? `<ul class="specs">${p.specs
                 .map(
                   (s) =>
-                    `<li><span><b>${s.label}</b>${s.detail ? ` Â· ${s.detail}` : ""}</span>${
+                    `<li><span><b>${s.label}</b>${s.detail ? ` · ${s.detail}` : ""}</span>${
                       s.price ? `<span class="spec-price">${s.price}</span>` : ""
                     }</li>`
                 )
@@ -384,7 +384,7 @@ function cardHTML(p) {
         }
         ${p.sizeLabel ? `<p class="size-label">${p.sizeLabel}</p>` : ""}
         <div class="sizes">${sizes}</div>
-        <button class="btn primary" type="button" data-add="${p.id}">Adicionar Ã  lista</button>
+        <button class="btn primary" type="button" data-add="${p.id}">Adicionar à lista</button>
       </div>
     </article>`;
 }
@@ -432,7 +432,7 @@ function paintLightbox() {
   if (!p) return;
   const i = state.lightbox.index;
   lbImg.src = p.gallery[i];
-  lbImg.alt = `${p.name} â€” foto ${i + 1}`;
+  lbImg.alt = `${p.name} — foto ${i + 1}`;
   lbName.textContent = p.name;
   lbCount.textContent = `${i + 1} / ${p.gallery.length}`;
   const multi = p.gallery.length > 1;
@@ -457,7 +457,7 @@ function addToList(id, size) {
   saveList();
   renderList();
   const p = productById(id);
-  toast(`${p.name} Â· ${size} na lista`);
+  toast(`${p.name} · ${size} na lista`);
 }
 
 function setQty(id, size, delta) {
@@ -475,7 +475,7 @@ function renderList() {
   listCount.style.display = units ? "" : "none";
 
   if (!state.list.length) {
-    listItems.innerHTML = `<p class="cart-empty">Sua lista estÃ¡ vazia.<br />Escolha as peÃ§as do catÃ¡logo.</p>`;
+    listItems.innerHTML = `<p class="cart-empty">Sua lista está vazia.<br />Escolha as peças do catálogo.</p>`;
   } else {
     listItems.innerHTML = state.list
       .map((it, idx) => {
@@ -489,7 +489,7 @@ function renderList() {
             <p class="meta">${p.sizeLabel ? `${p.sizeLabel}: ` : "Tamanho "}${it.size}</p>
             ${p.price != null ? `<p class="unit">${money(p.price)}</p>` : ""}
             <div class="qty">
-              <button type="button" data-dec="${idx}" aria-label="Diminuir quantidade">âˆ’</button>
+              <button type="button" data-dec="${idx}" aria-label="Diminuir quantidade">−</button>
               <span>${it.qty}</span>
               <button type="button" data-inc="${idx}" aria-label="Aumentar quantidade">+</button>
             </div>
@@ -523,15 +523,15 @@ function closeList() {
 function buildOrderMessage() {
   const items = state.list.map((it) => {
     const p = productById(it.id);
-    return `â€¢ ${it.qty}x ${p.name} â€” Tam ${it.size}${
-      p.price != null ? ` â€” ${money(p.price)} cada` : ""
+    return `• ${it.qty}x ${p.name} — Tam ${it.size}${
+      p.price != null ? ` — ${money(p.price)} cada` : ""
     }`;
   });
   const notes = [
     ...new Set(state.list.map((it) => productById(it.id)?.orderNote).filter(Boolean)),
   ];
   return [
-    "OlÃ¡! Vi o catÃ¡logo da WRBLESSED e quero estas peÃ§as:",
+    "Olá! Vi o catálogo da WRBLESSED e quero estas peças:",
     "",
     ...items,
     ...(notes.length ? ["", ...notes] : []),
@@ -546,7 +546,7 @@ function buildOrderUrl() {
 
 function checkoutOnWhatsApp() {
   if (!state.list.length) {
-    toast("Sua lista estÃ¡ vazia");
+    toast("Sua lista está vazia");
     return;
   }
   window.open(buildOrderUrl(), "_blank", "noopener");
@@ -674,22 +674,33 @@ document.addEventListener("keydown", (e) => {
 
 /* ---------------- boot ---------------- */
 
-// Hero: troca entre as capas do catÃ¡logo, com fade suave.
-const HERO_ARTS = [...new Set(PRODUCTS.map((p) => p.art))];
+// Hero: só os kits entram no carrossel (produtos com "kit" no nome).
+// Cada kit entra com todas as fotos da galeria.
+const KIT_PRODUCTS = PRODUCTS.filter((p) => /kit/i.test(p.name));
+const HERO_ARTS = [
+  ...new Set(
+    (KIT_PRODUCTS.length ? KIT_PRODUCTS : PRODUCTS).flatMap((p) =>
+      p.gallery && p.gallery.length ? p.gallery : [p.art]
+    )
+  ),
+];
 const HERO_INTERVAL_MS = 4500;
 const HERO_FADE_MS = 280;
 
 function rotateHero() {
   const img = document.getElementById("heroArt");
-  if (!img || HERO_ARTS.length < 2) return;
-  // PrÃ©-carrega as capas para a troca nÃ£o piscar vazio.
+  if (!img || !HERO_ARTS.length) return;
+  // O carrossel começa sempre por um kit.
+  if (img.getAttribute("src") !== HERO_ARTS[0]) img.src = HERO_ARTS[0];
+  // Pré-carrega as fotos para a troca não piscar vazio.
   HERO_ARTS.forEach((src) => {
     const pre = new Image();
     pre.src = src;
   });
+  if (HERO_ARTS.length < 2) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  let current = img.getAttribute("src");
+  let current = HERO_ARTS[0];
   setInterval(() => {
     const pool = HERO_ARTS.filter((src) => src !== current);
     const next = pool[Math.floor(Math.random() * pool.length)];
@@ -711,7 +722,7 @@ renderFilters();
 renderGrid();
 renderList();
 
-// SuperfÃ­cie para teste manual no console / automaÃ§Ã£o.
+// Superfície para teste manual no console / automação.
 window.__shop = {
   products: PRODUCTS,
   state,
