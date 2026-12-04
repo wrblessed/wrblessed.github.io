@@ -677,12 +677,18 @@ document.addEventListener("keydown", (e) => {
 // Hero: só os kits entram no carrossel (produtos com "kit" no nome).
 // Cada kit entra com todas as fotos da galeria.
 const KIT_PRODUCTS = PRODUCTS.filter((p) => /kit/i.test(p.name));
+// Fotos de kit que aparecem só no carrossel (sem produto e sem valor).
+const HERO_LOOKS = [
+  "assets/produtos/kit-lacoste-branco-1.jpg",
+  "assets/produtos/kit-lacoste-branco-2.jpg",
+];
 const HERO_ARTS = [
-  ...new Set(
-    (KIT_PRODUCTS.length ? KIT_PRODUCTS : PRODUCTS).flatMap((p) =>
+  ...new Set([
+    ...(KIT_PRODUCTS.length ? KIT_PRODUCTS : PRODUCTS).flatMap((p) =>
       p.gallery && p.gallery.length ? p.gallery : [p.art]
-    )
-  ),
+    ),
+    ...HERO_LOOKS,
+  ]),
 ];
 const HERO_INTERVAL_MS = 4500;
 const HERO_FADE_MS = 280;
