@@ -7,35 +7,6 @@ const WHATSAPP_NUMBER = "5531972014470";
 
 const PRODUCTS = [
   {
-    id: "kit-lacoste-vermelho",
-    name: "Kit Lacoste Vermelho",
-    category: "conjuntos",
-    desc: "Look completo com blusa, calça jogador, tênis e boné Lacoste.",
-    featured: true,
-    sizes: ["P", "M", "G", "GG"],
-    sizeLabel: "Tamanho da blusa",
-    price: 449.69,
-    priceNote: "4 peças",
-    specs: [
-      { label: "Blusa Lacoste", detail: "P–GG", price: "R$ 69,90" },
-      { label: "Calça Jogador", detail: "38 ao 48", price: "R$ 179,99" },
-      { label: "Tênis Lacoste", detail: "38 ao 44", price: "R$ 139,90" },
-      { label: "Boné Lacoste", detail: "Único", price: "R$ 59,90" },
-    ],
-    specsNote: "Blusa: 2 por R$ 100,00",
-    orderNote: "Tamanhos de calça e tênis eu confirmo no atendimento.",
-    art: "assets/produtos/look-lacoste-vermelho-1.jpg",
-    gallery: [
-      "assets/produtos/look-lacoste-vermelho-1.jpg",
-      "assets/produtos/look-lacoste-vermelho-2.jpg",
-      "assets/produtos/look-lacoste-vermelho-3.jpg",
-      "assets/produtos/blusa-lacoste-vermelha-1.jpg",
-      "assets/produtos/calca-jogador-preta-1.jpg",
-      "assets/produtos/tenis-lacoste-preto-1.jpg",
-      "assets/produtos/bone-lacoste-vermelho-1.jpg",
-    ],
-  },
-  {
     id: "camisa-peruana-azul-marinho",
     name: "Camisa Peruana Lacoste Azul Marinho",
     category: "peruanas",
@@ -679,15 +650,14 @@ document.addEventListener("keydown", (e) => {
 const KIT_PRODUCTS = PRODUCTS.filter((p) => /kit/i.test(p.name));
 // Fotos de kit que aparecem só no carrossel (sem produto e sem valor).
 const HERO_LOOKS = [
+  "assets/produtos/kit-lacoste-vermelho-1.jpg",
   "assets/produtos/kit-lacoste-branco-1.jpg",
   "assets/produtos/kit-lacoste-branco-2.jpg",
 ];
 const HERO_ARTS = [
   ...new Set([
-    ...(KIT_PRODUCTS.length ? KIT_PRODUCTS : PRODUCTS).flatMap((p) =>
-      p.gallery && p.gallery.length ? p.gallery : [p.art]
-    ),
     ...HERO_LOOKS,
+    ...KIT_PRODUCTS.flatMap((p) => (p.gallery && p.gallery.length ? p.gallery : [p.art])),
   ]),
 ];
 const HERO_INTERVAL_MS = 4500;
