@@ -200,20 +200,6 @@ const PRODUCTS = [
     ],
   },
   {
-    id: "camiseta-pima",
-    name: "Camiseta Pima",
-    category: "camisetas",
-    desc: "Malha fio 40.1 com elastano, estampa bordada.",
-    sizes: ["M", "G", "GG"],
-    art: "assets/produtos/camiseta-pima-1.jpg",
-    gallery: [
-      "assets/produtos/camiseta-pima-1.jpg",
-      "assets/produtos/camiseta-pima-2.jpg",
-      "assets/produtos/camiseta-pima-3.jpg",
-      "assets/produtos/camiseta-pima-4.jpg",
-    ],
-  },
-  {
     id: "camisa-30-1",
     name: "Camisa Malha 30.1",
     category: "camisetas",
@@ -239,22 +225,6 @@ const PRODUCTS = [
     gallery: [
       "assets/produtos/camisa-tailandesa-1.jpg",
       "assets/produtos/camisa-tailandesa-2.jpg",
-    ],
-  },
-  {
-    id: "camisa-lacoste-pima",
-    name: "Camisa Lacoste Pima",
-    category: "camisetas",
-    desc: "Malha pima, com etiqueta e sacola.",
-    sizes: ["M", "G", "GG"],
-    art: "assets/produtos/camisa-lacoste-pima-1.jpg",
-    gallery: [
-      "assets/produtos/camisa-lacoste-pima-1.jpg",
-      "assets/produtos/camisa-lacoste-pima-2.jpg",
-      "assets/produtos/camisa-lacoste-pima-3.jpg",
-      "assets/produtos/camisa-lacoste-pima-4.jpg",
-      "assets/produtos/camisa-lacoste-pima-5.jpg",
-      "assets/produtos/camisa-lacoste-pima-6.jpg",
     ],
   },
   {
